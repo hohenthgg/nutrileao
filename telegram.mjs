@@ -27,8 +27,10 @@ const of = porH[D.oferta] || D.produtos[0];
 const noPix = D.pix ? ' no Pix' : '';
 const dataTxt = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo', day: 'numeric', month: 'long' }).format(new Date());
 
+const desc = ((config.descricoes || {})[of.h] || '').trim();
 let cap = (D.selo && of.off ? '<b>' + esc(D.selo.toUpperCase()) + '</b>\n\n' : '<b>OFERTA DO DIA</b>\n\n') +
   '<b>' + esc(of.nome) + '</b>' + (of.qtd ? ' · ' + esc(of.qtd) : '') + '\n' +
+  (desc ? '<i>' + esc(desc) + '</i>\n\n' : '') +
   '<b>' + R(of.preco) + '</b>' + noPix + (of.de ? '  <s>' + R(of.de) + '</s>  −' + of.off + '%' : '') + '\n' +
   (of.cartao ? 'No cartão: ' + R(of.cartao) + '\n' : '');
 if (D.cupom && D.cupomDesconto) {
