@@ -25,6 +25,9 @@
   "cupom": "LEAO10",
   "cupomDesconto": 10,
 
+  "_ajuda_telegram": "Canal do Telegram onde o robô publica a oferta do dia (uma vez por dia). Deixe vazio para parar de publicar.",
+  "telegram": "@canalnutrileao",
+
   "_ajuda_esconder": "Handles de produtos que não devem aparecer na vitrine, entre aspas e separados por vírgula.",
   "esconder": []
 }
