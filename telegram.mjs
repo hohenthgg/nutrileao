@@ -3,6 +3,7 @@
 // Precisa do segredo TELEGRAM_TOKEN no GitHub e do "telegram" no config.json (ex.: "@nomedocanal").
 // Dois posts por dia (horário de Brasília): de manhã (a partir das 6h) a oferta em destaque + 3 promoções;
 // à tarde (a partir das 13h) outras 4 promoções. Uma rodada manual (Run workflow) publica o turno da hora.
+// Também publica os posts agendados em agenda.json (foto da pasta agenda/ + texto), na hora marcada (Brasília).
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const ler = (f, padrao) => { try { return JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8')); } catch { return padrao; } };
@@ -20,14 +21,15 @@ const hoje = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' })
 const hora = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', hour12: false }).format(agora)) % 24;
 const antes = ler('./telegram.json', {});
 const estado = antes.dia === hoje ? antes : { dia: hoje };
+estado.agenda = Array.isArray(antes.agenda) ? antes.agenda : [];
 const salvar = () => writeFileSync(new URL('./telegram.json', import.meta.url), JSON.stringify(estado, null, 2) + '\n');
 
 let turno = hora >= 13 ? 'tarde' : hora >= 6 ? 'manha' : null;
-if (!turno) { console.log('Antes das 6h. Nada enviado.'); process.exit(0); }
-if (!forcar && estado[turno]) { console.log('Turno da ' + turno + ' já publicado hoje.'); process.exit(0); }
-if (!forcar && turno === 'manha' && hora >= 11) {
+if (!turno) console.log('Antes das 6h: sem post de turno.');
+else if (!forcar && estado[turno]) { console.log('Turno da ' + turno + ' já publicado hoje.'); turno = null; }
+else if (!forcar && turno === 'manha' && hora >= 11) {
   // O GitHub atrasou demais a rodada da manhã: pula para não colar no post da tarde.
-  estado.manha = 'pulado'; salvar(); console.log('Rodada da manhã chegou tarde demais (' + hora + 'h). Pulada.'); process.exit(0);
+  estado.manha = 'pulado'; console.log('Rodada da manhã chegou tarde demais (' + hora + 'h). Pulada.'); turno = null;
 }
 
 const R = (v) => 'R$ ' + v.toFixed(2).replace('.', ',').replace(/\B(?=(\d{3})+(?!\d))/g, '.');
@@ -41,7 +43,20 @@ const dataTxt = new Intl.DateTimeFormat('pt-BR', { timeZone: 'America/Sao_Paulo'
 const promos = D.produtos.filter((p) => p.off && p.h !== of.h).sort((a, b) => b.off - a.off);
 const item = (p) => '• <a href="' + esc(link(p)) + '">' + esc(p.nome) + '</a>\n   ' + R(p.preco) + noPix + '  <s>' + R(p.de) + '</s>  −' + p.off + '%';
 const cupomLinha = D.cupom ? 'Cupom <code>' + esc(D.cupom) + '</code>' + (D.cupomDesconto ? ': mais ' + D.cupomDesconto + '% na loja' : '') + '. Toque no cupom para copiar.\n' : '';
+const SITE = 'https://nutrileao.pages.dev/';
 const rodape = '\nTodas as ofertas: nutrileao.pages.dev\n<i>Links de afiliado do Nutri Leão. Suplemento não é remédio.</i>';
+
+async function tgForm(metodo, campos, arquivo) {
+  const fd = new FormData();
+  for (const [k, v] of Object.entries(campos)) fd.append(k, typeof v === 'string' ? v : JSON.stringify(v));
+  if (arquivo) fd.append('photo', new Blob([readFileSync(new URL('./' + arquivo, import.meta.url))]), arquivo.split('/').pop());
+  const r = await fetch('https://api.telegram.org/bot' + token + '/' + metodo, { method: 'POST', body: fd });
+  const j = await r.json();
+  if (!j.ok) throw new Error(metodo + ': ' + j.description);
+  return j;
+}
+
+const album = (lista, legenda) => tg('sendMediaGroup', { chat_id: canal, media: lista.map((p, i) => Object.assign({ type: 'photo', media: foto(p) }, i === 0 ? { caption: legenda, parse_mode: 'HTML' } : {})) });
 
 async function tg(metodo, corpo) {
   const r = await fetch('https://api.telegram.org/bot' + token + '/' + metodo, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(corpo) });
@@ -64,7 +79,9 @@ async function manha() {
   cap += '\nPreços de hoje, ' + dataTxt + '. Podem mudar durante o dia.';
   await tg('sendPhoto', { chat_id: canal, photo: foto(of), caption: cap, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: 'Comprar na loja', url: link(of) }]] } });
   const tres = promos.slice(0, 3);
-  if (tres.length) await tg('sendMessage', { chat_id: canal, text: '<b>Mais promoções de hoje</b>\n\n' + tres.map(item).join('\n\n') + '\n' + rodape, parse_mode: 'HTML', link_preview_options: { is_disabled: true } });
+  const legenda = '<b>Mais promoções de hoje</b>\n\n' + tres.map(item).join('\n\n') + '\n' + rodape;
+  if (tres.length > 1) await album(tres, legenda);
+  else if (tres.length) await tg('sendPhoto', { chat_id: canal, photo: foto(tres[0]), caption: legenda, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: 'Comprar na loja', url: link(tres[0]) }]] } });
   return of.nome + ' + ' + tres.length + ' promoções';
 }
 
@@ -74,15 +91,51 @@ async function tarde() {
   if (!lista.length) return 'nenhuma promoção hoje';
   const cap = '<b>PROMOÇÕES DA TARDE</b>\n\n' + lista.map(item).join('\n\n') + '\n\n' + cupomLinha +
     'Preços de hoje, ' + dataTxt + '. Podem mudar.\n' + rodape;
-  await tg('sendPhoto', { chat_id: canal, photo: foto(lista[0]), caption: cap, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: 'Comprar ' + lista[0].nome.slice(0, 40), url: link(lista[0]) }], [{ text: 'Ver todas as ofertas', url: 'https://nutrileao.pages.dev/' }]] } });
+  if (lista.length > 1) await album(lista, cap);
+  else await tg('sendPhoto', { chat_id: canal, photo: foto(lista[0]), caption: cap, parse_mode: 'HTML', reply_markup: { inline_keyboard: [[{ text: 'Comprar ' + lista[0].nome.slice(0, 40), url: link(lista[0]) }], [{ text: 'Ver todas as ofertas', url: SITE }]] } });
   return lista.length + ' promoções';
 }
 
-try {
-  const feito = turno === 'manha' ? await manha() : await tarde();
-  estado[turno] = true; salvar();
-  console.log('Publicado no Telegram (' + turno + '): ' + feito + '.');
-} catch (e) {
-  console.log('Falha ao publicar no Telegram (' + turno + '): ' + e.message.replace(token, '***'));
-  process.exitCode = 1;
+// ───── posts agendados ─────
+const todos = Object.fromEntries(D.produtos.concat(D.outros || []).map((p) => [p.h, p]));
+const comCupomDe = (p) => Math.round((p.cartao || p.preco) * (100 - (D.cupomDesconto || 0))) / 100;
+function preencher(txt, html) {
+  return String(txt).replace(/\{(\w+)(?::([^}]+))?\}/g, (m, tipo, h) => {
+    if (tipo === 'site') return SITE;
+    if (tipo === 'top3') return promos.slice(0, 3).map(item).join('\n\n');
+    const p = todos[h];
+    if (!p) throw new Error('produto não encontrado: ' + h);
+    const v = { pix: R(p.preco), cartao: R(p.cartao || p.preco), de: p.de ? R(p.de) : '', off: p.off ? p.off + '%' : '', cupom: R(comCupomDe(p)), link: link(p), nome: p.nome }[tipo];
+    if (v === undefined) throw new Error('marcador desconhecido: ' + m);
+    return html ? esc(v) : v;
+  });
 }
+const agoraTxt = hoje + 'T' + new Intl.DateTimeFormat('en-GB', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false }).format(agora);
+async function agendados() {
+  const lista = ler('./agenda.json', []);
+  for (const a of lista) {
+    if (estado.agenda.includes(a.id) || a.quando > agoraTxt) continue;
+    const atraso = (agora - new Date(a.quando + ':00-03:00')) / 60000;
+    if (atraso > 180) { estado.agenda.push(a.id); console.log('Agendado ' + a.id + ' passou do horário há mais de 3 h. Pulado.'); continue; }
+    try {
+      const botoes = (a.botoes || []).map(([t, u]) => [{ text: preencher(t, false), url: preencher(u, false) }]);
+      await tgForm('sendPhoto', Object.assign({ chat_id: canal, caption: preencher(a.texto, true), parse_mode: 'HTML' }, botoes.length ? { reply_markup: { inline_keyboard: botoes } } : {}), a.foto);
+      estado.agenda.push(a.id); console.log('Publicado o agendado ' + a.id + '.');
+    } catch (e) {
+      console.log('Falha no agendado ' + a.id + ': ' + e.message.replace(token, '***')); process.exitCode = 1;
+    }
+  }
+}
+
+try { await agendados(); } catch (e) { console.log('Falha na agenda: ' + e.message.replace(token, '***')); process.exitCode = 1; }
+if (turno) {
+  try {
+    const feito = turno === 'manha' ? await manha() : await tarde();
+    estado[turno] = true;
+    console.log('Publicado no Telegram (' + turno + '): ' + feito + '.');
+  } catch (e) {
+    console.log('Falha ao publicar no Telegram (' + turno + '): ' + e.message.replace(token, '***'));
+    process.exitCode = 1;
+  }
+}
+salvar();
