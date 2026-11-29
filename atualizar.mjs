@@ -23,6 +23,9 @@ const PADRAO = {
   selo: '',           // ex.: 'Black Friday'; aparece no destaque só enquanto ele estiver com preço riscado
   cupom: '',          // código de cupom mostrado na faixa e no destaque; vazio = sem cupom
   cupomDesconto: 0,   // % do cupom, para calcular o valor final no destaque
+  seloAte: '',        // último dia do selo (AAAA-MM-DD); depois dele o selo some sozinho
+  ofertaFixaAte: '',  // último dia da oferta fixa (AAAA-MM-DD); depois volta o rodízio diário
+  telegram: '',       // canal do Telegram (ex.: '@canalnutrileao'); vira o botão Telegram no topo
 };
 
 function lerConfig() {
@@ -182,7 +185,10 @@ export function montar(produtosCrus, ordemMaisVendidos, config = CONFIG, agora =
 
   for (const lista of [produtos, outros]) { lista.sort((a, b) => a._pos - b._pos); lista.forEach((p) => delete p._pos); }
 
-  const oferta = produtos.find((p) => p.h === config.ofertaFixa) || escolherOferta(produtos, agora);
+  const dia = new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(agora);
+  const vale = (ate) => !ate || dia <= ate;
+  const fixa = vale(config.ofertaFixaAte) ? config.ofertaFixa : '';
+  const oferta = produtos.find((p) => p.h === fixa) || escolherOferta(produtos, agora);
 
   return {
     atualizadoEm: agora.toISOString(),
@@ -190,7 +196,8 @@ export function montar(produtosCrus, ordemMaisVendidos, config = CONFIG, agora =
     afiliado: config.afiliado,
     pix: Number(config.descontoPix) || 0,
     principal: config.principal || '',
-    selo: config.selo || '',
+    selo: vale(config.seloAte) ? config.selo || '' : '',
+    telegram: config.telegram ? 'https://t.me/' + String(config.telegram).replace(/^@/, '').replace(/^https?:\/\/t\.me\//, '') : '',
     cupom: config.cupom || '',
     cupomDesconto: Number(config.cupomDesconto) || 0,
     whatsapp: config.whatsapp,
