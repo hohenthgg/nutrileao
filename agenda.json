@@ -1,0 +1,106 @@
+[
+ {
+  "id": "dom-10h-soltou",
+  "quando": "2026-11-29T10:00",
+  "foto": "agenda/a3/5c94f652-image.png",
+  "texto": "<b>O Leão soltou as ofertas!</b> 🦁\n\nBlack Friday na Nação Verde, com preço baixo em quase tudo. As maiores quedas de hoje:\n\n{top3}\n\nE no <b>Combo do Homem</b>, com o cupom <code>LEAO10</code>, sai por <b>{cupom:combo-do-homem}</b> no cartão. Toque no cupom para copiar.\n\n<i>Links de afiliado do Nutri Leão. Preços podem mudar a qualquer momento.</i>",
+  "botoes": [
+   [
+    "Comprar o Combo do Homem",
+    "{link:combo-do-homem}"
+   ],
+   [
+    "Ver todas as ofertas",
+    "{site}"
+   ]
+  ]
+ },
+ {
+  "id": "dom-18h30-viu-o-preco",
+  "quando": "2026-11-29T18:30",
+  "foto": "agenda/a5/56973474-image.jpg",
+  "texto": "<b>Viu o preço de hoje?</b> 👀\n\n• <a href=\"{link:testomega-suplemento-de-complexo-b-boro-e-biotina-600-mg-60-capsulas}\">Testomega</a>: <b>{pix:testomega-suplemento-de-complexo-b-boro-e-biotina-600-mg-60-capsulas}</b> no Pix\n• <a href=\"{link:maca-peruana-real-gelatinizada-250g}\">Maca Peruana gelatinizada 250g</a>: <b>{pix:maca-peruana-real-gelatinizada-250g}</b> no Pix\n• <a href=\"{link:beterraba-em-po-prime-200g-nacao-verde}\">Beterraba em pó Prime 200g</a>: <b>{pix:beterraba-em-po-prime-200g-nacao-verde}</b> no Pix\n\nE com o cupom <code>LEAO10</code>, ainda tem mais 10% na loja. Toque no cupom para copiar.\n\n<i>Links de afiliado do Nutri Leão. Preços podem mudar a qualquer momento.</i>",
+  "botoes": [
+   [
+    "Comprar Testomega",
+    "{link:testomega-suplemento-de-complexo-b-boro-e-biotina-600-mg-60-capsulas}"
+   ],
+   [
+    "Comprar Maca Peruana",
+    "{link:maca-peruana-real-gelatinizada-250g}"
+   ],
+   [
+    "Comprar Beterraba em pó",
+    "{link:beterraba-em-po-prime-200g-nacao-verde}"
+   ]
+  ]
+ },
+ {
+  "id": "dom-21h-combo",
+  "quando": "2026-11-29T21:00",
+  "foto": "agenda/a5/b48da709-image.jpg",
+  "texto": "<b>Olha quanto ficou o Combo do Homem</b> 🔥\n\nMaca peruana, beterraba em pó, feno-grego e Testomega num kit só.\n\n<b>{cupom:combo-do-homem}</b> no cartão com o cupom <code>LEAO10</code>\n{pix:combo-do-homem} no Pix · {cartao:combo-do-homem} no cartão sem cupom\n\nToque no cupom para copiar e cole no campo de cupom da loja.\n\n<i>Links de afiliado do Nutri Leão. Preços podem mudar a qualquer momento.</i>",
+  "botoes": [
+   [
+    "Comprar o Combo do Homem",
+    "{link:combo-do-homem}"
+   ]
+  ]
+ },
+ {
+  "id": "seg-9h30-bom-dia",
+  "quando": "2026-11-30T09:30",
+  "foto": "agenda/a2/image.jpg",
+  "texto": "<b>Bom dia, leõezinhos!</b> ☀️\n\nÚltimo dia de Black Friday aqui no canal, e os preços continuam lá embaixo:\n\n• <a href=\"{link:testomega-suplemento-de-complexo-b-boro-e-biotina-600-mg-60-capsulas}\">Testomega</a>: <b>{pix:testomega-suplemento-de-complexo-b-boro-e-biotina-600-mg-60-capsulas}</b> no Pix\n• <a href=\"{link:maca-peruana-real-gelatinizada-250g}\">Maca Peruana gelatinizada 250g</a>: <b>{pix:maca-peruana-real-gelatinizada-250g}</b> no Pix\n• <a href=\"{link:beterraba-em-po-prime-200g-nacao-verde}\">Beterraba em pó Prime 200g</a>: <b>{pix:beterraba-em-po-prime-200g-nacao-verde}</b> no Pix\n\nCupom <code>LEAO10</code>: mais 10% em cima da promoção.\n\n<i>Links de afiliado do Nutri Leão. Preços podem mudar a qualquer momento.</i>",
+  "botoes": [
+   [
+    "Comprar Testomega",
+    "{link:testomega-suplemento-de-complexo-b-boro-e-biotina-600-mg-60-capsulas}"
+   ],
+   [
+    "Comprar Maca Peruana",
+    "{link:maca-peruana-real-gelatinizada-250g}"
+   ],
+   [
+    "Comprar Beterraba em pó",
+    "{link:beterraba-em-po-prime-200g-nacao-verde}"
+   ]
+  ]
+ },
+ {
+  "id": "seg-11h30-kits",
+  "quando": "2026-11-30T11:30",
+  "foto": "agenda/image.png",
+  "texto": "<b>Última chance!</b> ⏳\n\nOs kits também estão em Black Friday:\n\n• <a href=\"{link:combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha}\">Combo Super Humano</a>: <b>{pix:combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha}</b> no Pix\n• <a href=\"{link:kit-saude-cardiovascular}\">Kit Saúde Cardiovascular</a>: <b>{pix:kit-saude-cardiovascular}</b> no Pix\n• <a href=\"{link:kit-creatina-bioveg-whey-psyllium-em-po-beterraba-em-po-maca-peruana}\">Kit Creatina + Bioveg + Psyllium</a>: <b>{pix:kit-creatina-bioveg-whey-psyllium-em-po-beterraba-em-po-maca-peruana}</b> no Pix\n\nE com o cupom <code>LEAO10</code>, mais 10% na loja.\n\n<i>Links de afiliado do Nutri Leão. Preços podem mudar a qualquer momento.</i>",
+  "botoes": [
+   [
+    "Comprar o Combo Super Humano",
+    "{link:combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha}"
+   ],
+   [
+    "Comprar o Kit Saúde Cardiovascular",
+    "{link:kit-saude-cardiovascular}"
+   ],
+   [
+    "Comprar o Kit Creatina + Bioveg",
+    "{link:kit-creatina-bioveg-whey-psyllium-em-po-beterraba-em-po-maca-peruana}"
+   ]
+  ]
+ },
+ {
+  "id": "seg-20h-ultimas-horas",
+  "quando": "2026-11-30T20:00",
+  "foto": "agenda/a4/6c5c0088-image.png",
+  "texto": "<b>Últimas horas de Black Friday</b> ⏳\n\nSe ainda não garantiu o seu, a hora é agora. Use o cupom <code>LEAO10</code> e ganhe mais 10% em cima da promoção.\n\n<b>Combo do Homem:</b> {cupom:combo-do-homem} no cartão com o cupom.\n\n<i>Links de afiliado do Nutri Leão. Preços podem mudar a qualquer momento.</i>",
+  "botoes": [
+   [
+    "Comprar o Combo do Homem",
+    "{link:combo-do-homem}"
+   ],
+   [
+    "Ver todas as ofertas",
+    "{site}"
+   ]
+  ]
+ }
+]
