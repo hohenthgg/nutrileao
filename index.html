@@ -41,9 +41,11 @@ button{font:inherit;color:inherit;cursor:pointer}
 
 /* topo */
 .topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;padding-top:14px;padding-bottom:4px}
-.redes-topo{display:flex;gap:5px;margin-left:auto}
+.redes-topo{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;flex-basis:100%;margin-top:12px}
+.redes-topo a[hidden]{display:none}
 .redes-topo a{display:flex;align-items:center;justify-content:center;min-height:40px;padding:0 10px;border:1.5px solid var(--tinta);border-radius:20px;font-weight:600;font-size:12.5px;white-space:nowrap}
 .redes-topo a.wz{background:var(--tinta);color:#fff}
+.redes-topo a.tg{background:#229ED9;border-color:#229ED9;color:#fff}
 .busca{flex-basis:100%;position:relative;margin-top:12px}
 .busca svg{position:absolute;left:17px;top:15px;pointer-events:none;color:var(--apoio)}
 .busca input{width:100%;height:50px;padding:0 50px 0 46px;background:var(--papel);border:1.5px solid var(--linha);border-radius:25px;font:inherit;font-size:16px;color:var(--tinta);-webkit-appearance:none;appearance:none}
@@ -170,7 +172,8 @@ dialog.td[open]{display:flex;flex-direction:column}
 
 @media (min-width:820px){
   .busca{flex-basis:auto;flex:1;max-width:420px;margin:0 28px 0 auto;order:2}
-  .redes-topo{order:3;margin-left:0}
+  .redes-topo{order:3;margin:0;display:flex;flex-basis:auto;gap:6px}
+  .busca{max-width:340px}
   .redes-topo a{min-height:44px;padding:0 18px;font-size:14.5px}
   .cats{flex-wrap:wrap;overflow:visible;margin:0 0 30px;padding:0}
   .duvidas{right:24px;bottom:24px}
@@ -219,6 +222,7 @@ html,body{overflow-x:clip}
   <div class="marca">Nutri Leão</div>
   <nav class="redes-topo" aria-label="Redes do Leão">
     <a class="wz" data-rede="whatsapp" target="_blank" rel="noopener">WhatsApp</a>
+    <a class="tg" data-rede="telegram" target="_blank" rel="noopener">Telegram</a>
     <a data-rede="instagram" target="_blank" rel="noopener">Instagram</a>
     <a data-rede="tiktok" target="_blank" rel="noopener">TikTok</a>
   </nav>
@@ -236,7 +240,7 @@ html,body{overflow-x:clip}
 
 <footer class="miolo rodape" id="rodape" hidden>
   <a class="zap" data-rede="whatsapp" target="_blank" rel="noopener">Falar com o Leão no WhatsApp</a>
-  <div class="redes"><a data-rede="instagram" target="_blank" rel="noopener">Instagram</a><a data-rede="tiktok" target="_blank" rel="noopener">TikTok</a></div>
+  <div class="redes"><a data-rede="telegram" target="_blank" rel="noopener">Telegram</a><a data-rede="instagram" target="_blank" rel="noopener">Instagram</a><a data-rede="tiktok" target="_blank" rel="noopener">TikTok</a></div>
   <p class="legal">Os links desta página são de afiliado: o Leão ganha uma comissão e você paga o mesmo preço da loja. Quem vende e entrega é a Nação Verde. Os preços são atualizados todo dia de manhã e podem mudar ao longo do dia; vale o preço da loja na hora da compra. O Leão é estudante de nutrição e criador de conteúdo. Suplemento não é remédio e não substitui a orientação de um profissional de saúde.</p>
 </footer>
 
@@ -536,8 +540,8 @@ carregar().then(function (dados) {
   var dia = quando.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', timeZone: 'America/Sao_Paulo' }).replace('.', '');
   var velho = Date.now() - quando.getTime() > 36 * 3600 * 1000;
   hojeTxt = (velho ? 'Preços de ' : 'Preços de hoje, ') + dia;
-  var redes = { whatsapp: zap('Oi, Leão! Vim pela sua página de suplementos.'), instagram: D.instagram, tiktok: D.tiktok };
-  [].forEach.call(document.querySelectorAll('[data-rede]'), function (a) { a.href = redes[a.getAttribute('data-rede')]; });
+  var redes = { whatsapp: zap('Oi, Leão! Vim pela sua página de suplementos.'), telegram: D.telegram, instagram: D.instagram, tiktok: D.tiktok };
+  [].forEach.call(document.querySelectorAll('[data-rede]'), function (a) { var u = redes[a.getAttribute('data-rede')]; if (u) a.href = u; else a.hidden = true; });
   lerEndereco();
   window.addEventListener('hashchange', function () { lerEndereco(); render(); window.scrollTo(0, 0); });
   $('rodape').hidden = false;
