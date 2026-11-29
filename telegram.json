@@ -1,4 +1,7 @@
 {
   "dia": "2026-11-29",
-  "manha": true
+  "manha": true,
+  "agenda": [
+    "dom-10h-soltou"
+  ]
 }
