@@ -2,18 +2,23 @@ name: Atualizar vitrine
 
 on:
   schedule:
-    - cron: '23 * * * *'   # de hora em hora; o Telegram posta às 6h e às 13h (Brasília)
+    - cron: '23 * * * *' # de hora em hora; o Telegram posta às 6h e às 13h (Brasília) e os agendados do agenda.json
   push:
     branches: [main]
-    paths: [config.json, atualizar.mjs]
+    paths: [config.json, atualizar.mjs, agenda.json, telegram.mjs, .github/workflows/atualizar.yml]
   workflow_dispatch:
+    inputs:
+      forcar:
+        description: 'Repostar o turno da hora (manhã ou tarde) mesmo se já saiu hoje'
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
 concurrency:
   group: atualizar
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   atualizar:
@@ -25,11 +30,11 @@ jobs:
           node-version: 20
       - name: Gerar data.json com os preços de hoje
         run: node atualizar.mjs
-      - name: Publicar a oferta no Telegram
+      - name: Publicar no Telegram
         continue-on-error: true
         env:
           TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
-          FORCAR: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+          FORCAR: ${{ inputs.forcar && '1' || '0' }}
         run: node telegram.mjs
       - name: Salvar o data.json no repositório
         run: |
@@ -38,4 +43,5 @@ jobs:
           git add data.json
           if [ -f telegram.json ]; then git add telegram.json; fi
           git diff --cached --quiet || git commit -m "Preços de $(TZ=America/Sao_Paulo date +%d/%m/%Y)"
+          git pull --rebase -q || true
           git push
