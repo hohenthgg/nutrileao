@@ -2,7 +2,7 @@ name: Atualizar vitrine
 
 on:
   schedule:
-    - cron: '0 9 * * *'   # todo dia às 6h de Brasília (9h UTC)
+    - cron: '23 * * * *'   # de hora em hora; o Telegram posta às 6h e às 13h (Brasília)
   push:
     branches: [main]
     paths: [config.json, atualizar.mjs]
