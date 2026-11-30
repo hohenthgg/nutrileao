@@ -22,7 +22,7 @@
   "_ajuda_ate": "seloAte e ofertaFixaAte: último dia (ano-mês-dia) em que o selo e a oferta fixa valem. No dia seguinte eles saem sozinhos.",
   "_ajuda_selo": "Selo que aparece no destaque, por exemplo \"Black Friday\". Só aparece enquanto o produto em destaque estiver com preço riscado na loja. Deixe vazio para tirar.",
   "selo": "Black Friday",
-  "seloAte": "2026-11-30",
+  "seloAte": "2026-11-29",
 
   "_ajuda_cupom": "Cupom mostrado na faixa que corre no topo e no destaque, com o valor final calculado. Para tirar, deixe \"cupom\": \"\". cupomDesconto é a % do cupom.",
   "cupom": "LEAO10",
