@@ -48,6 +48,18 @@
   ]
  },
  {
+  "id": "seg-7h30-super-humano",
+  "quando": "2026-11-30T07:30",
+  "produto": "combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha",
+  "texto": "<b>O kit mais completo da loja está em Black Friday</b> 🦁\n\n<b>Combo Super Humano</b>: Testomega, Prost Up, Cápsula do Tempo, Whey Protein 2W, Bioveg, Umove Pro e Bio Alpha. Sete produtos numa caixa só.\n\n<b>{pix:combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha}</b> no Pix  <s>{de:combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha}</s>  −{off:combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha}\n{cartao:combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha} no cartão · <b>{cupom:combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha}</b> no cartão com o cupom <code>LEAO10</code>\n\nToque no cupom para copiar.\n\n<i>Links de afiliado do Nutri Leão. Preços podem mudar a qualquer momento.</i>",
+  "botoes": [
+   [
+    "Comprar o Combo Super Humano",
+    "{link:combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha}"
+   ]
+  ]
+ },
+ {
   "id": "seg-9h30-bom-dia",
   "quando": "2026-11-30T09:30",
   "foto": "agenda/a2/image.jpg",
@@ -88,6 +100,42 @@
   ]
  },
  {
+  "id": "seg-14h30-kit-creatina",
+  "quando": "2026-11-30T14:30",
+  "produto": "kit-creatina-bioveg-whey-psyllium-em-po-beterraba-em-po-maca-peruana",
+  "texto": "<b>Kit pra quem treina</b> 💪\n\n<b>Kit Creatina + Bioveg Whey + Psyllium</b>, com beterraba em pó e maca peruana junto. Cinco produtos pra montar a rotina de uma vez.\n\n<b>{pix:kit-creatina-bioveg-whey-psyllium-em-po-beterraba-em-po-maca-peruana}</b> no Pix  <s>{de:kit-creatina-bioveg-whey-psyllium-em-po-beterraba-em-po-maca-peruana}</s>  −{off:kit-creatina-bioveg-whey-psyllium-em-po-beterraba-em-po-maca-peruana}\n{cartao:kit-creatina-bioveg-whey-psyllium-em-po-beterraba-em-po-maca-peruana} no cartão · <b>{cupom:kit-creatina-bioveg-whey-psyllium-em-po-beterraba-em-po-maca-peruana}</b> no cartão com o cupom <code>LEAO10</code>\n\nToque no cupom para copiar.\n\n<i>Links de afiliado do Nutri Leão. Preços podem mudar a qualquer momento.</i>",
+  "botoes": [
+   [
+    "Comprar o Kit Creatina",
+    "{link:kit-creatina-bioveg-whey-psyllium-em-po-beterraba-em-po-maca-peruana}"
+   ]
+  ]
+ },
+ {
+  "id": "seg-16h30-saude-plus",
+  "quando": "2026-11-30T16:30",
+  "produto": "kit-saude-plus-coenzima-q10-vitamina-d3-k2-omega-3-epa-nacao-verde",
+  "texto": "<b>Kit Saúde Plus em Black Friday</b> ✨\n\nCoenzima Q10, vitamina D3 + K2 e Ômega 3 EPA. Três itens que muita gente já toma separado, agora num kit.\n\n<b>{pix:kit-saude-plus-coenzima-q10-vitamina-d3-k2-omega-3-epa-nacao-verde}</b> no Pix  <s>{de:kit-saude-plus-coenzima-q10-vitamina-d3-k2-omega-3-epa-nacao-verde}</s>  −{off:kit-saude-plus-coenzima-q10-vitamina-d3-k2-omega-3-epa-nacao-verde}\n{cartao:kit-saude-plus-coenzima-q10-vitamina-d3-k2-omega-3-epa-nacao-verde} no cartão · <b>{cupom:kit-saude-plus-coenzima-q10-vitamina-d3-k2-omega-3-epa-nacao-verde}</b> no cartão com o cupom <code>LEAO10</code>\n\nNa dúvida sobre como tomar, siga o rótulo de cada produto.\n\n<i>Links de afiliado do Nutri Leão. Preços podem mudar a qualquer momento.</i>",
+  "botoes": [
+   [
+    "Comprar o Kit Saúde Plus",
+    "{link:kit-saude-plus-coenzima-q10-vitamina-d3-k2-omega-3-epa-nacao-verde}"
+   ]
+  ]
+ },
+ {
+  "id": "seg-19h-magnesio-bioveg",
+  "quando": "2026-11-30T19:00",
+  "produto": "kit-magnesio-5m-bioveg-protein-ganho-de-massa-muscular",
+  "texto": "<b>Magnésio + proteína vegana no mesmo pedido</b> 🥜\n\n<b>Kit Magnésio 5M + Bioveg Protein</b>: o magnésio com cinco formas e a proteína de amendoim da Nação Verde.\n\n<b>{pix:kit-magnesio-5m-bioveg-protein-ganho-de-massa-muscular}</b> no Pix  <s>{de:kit-magnesio-5m-bioveg-protein-ganho-de-massa-muscular}</s>  −{off:kit-magnesio-5m-bioveg-protein-ganho-de-massa-muscular}\n{cartao:kit-magnesio-5m-bioveg-protein-ganho-de-massa-muscular} no cartão · <b>{cupom:kit-magnesio-5m-bioveg-protein-ganho-de-massa-muscular}</b> no cartão com o cupom <code>LEAO10</code>\n\nToque no cupom para copiar.\n\n<i>Links de afiliado do Nutri Leão. Preços podem mudar a qualquer momento.</i>",
+  "botoes": [
+   [
+    "Comprar o Kit Magnésio + Bioveg",
+    "{link:kit-magnesio-5m-bioveg-protein-ganho-de-massa-muscular}"
+   ]
+  ]
+ },
+ {
   "id": "seg-20h-ultimas-horas",
   "quando": "2026-11-30T20:00",
   "foto": "agenda/a4/6c5c0088-image.png",
@@ -96,6 +144,34 @@
    [
     "Comprar o Combo do Homem",
     "{link:combo-do-homem}"
+   ],
+   [
+    "Ver todas as ofertas",
+    "{site}"
+   ]
+  ]
+ },
+ {
+  "id": "seg-21h-cardiovascular",
+  "quando": "2026-11-30T21:00",
+  "produto": "kit-saude-cardiovascular",
+  "texto": "<b>Quatro produtos, um preço de Black Friday</b> 🔥\n\n<b>Kit Saúde Cardiovascular</b>: Magnésio 5M, Coenzima Q10, Curcumaster e Ômega 3 EPA.\n\n<b>{pix:kit-saude-cardiovascular}</b> no Pix  <s>{de:kit-saude-cardiovascular}</s>  −{off:kit-saude-cardiovascular}\n{cartao:kit-saude-cardiovascular} no cartão · <b>{cupom:kit-saude-cardiovascular}</b> no cartão com o cupom <code>LEAO10</code>\n\nToque no cupom para copiar.\n\n<i>Links de afiliado do Nutri Leão. Preços podem mudar a qualquer momento.</i>",
+  "botoes": [
+   [
+    "Comprar o Kit Saúde Cardiovascular",
+    "{link:kit-saude-cardiovascular}"
+   ]
+  ]
+ },
+ {
+  "id": "seg-22h30-ultima-chamada",
+  "quando": "2026-11-30T22:30",
+  "produto": "combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha",
+  "texto": "<b>Última chamada da Black Friday</b> ⏳\n\nO maior kit da loja ainda está com 24% de desconto, e o cupom <code>LEAO10</code> tira mais 10%.\n\n<b>Combo Super Humano</b> (7 produtos)\n<b>{pix:combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha}</b> no Pix  <s>{de:combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha}</s>  −{off:combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha}\n{cartao:combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha} no cartão · <b>{cupom:combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha}</b> no cartão com o cupom <code>LEAO10</code>\n\n<i>Links de afiliado do Nutri Leão. Preços podem mudar a qualquer momento.</i>",
+  "botoes": [
+   [
+    "Comprar o Combo Super Humano",
+    "{link:combo-super-humano-testomega-prost-up-capsula-do-tempo-whey-protein-2w-bioveg-umove-pro-bio-alpha}"
    ],
    [
     "Ver todas as ofertas",
