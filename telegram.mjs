@@ -125,7 +125,25 @@ async function agendados() {
         // sem arte própria: usa a foto do produto na loja
         const p = todos[a.produto];
         if (!p) throw new Error('produto não encontrado: ' + a.produto);
-        await tg('sendPhoto', Object.assign(campos, { photo: foto(p) }));
+        try { await tg('sendPhoto', Object.assign({}, campos, { photo: foto(p) })); }
+        catch (e1) {
+          // o Telegram não conseguiu baixar a foto: baixa aqui e envia o arquivo; sem foto, manda só o texto
+          console.log('Foto por link falhou (' + e1.message + '). Tentando enviar o arquivo.');
+          try {
+            const r = await fetch(p.img);
+            if (!r.ok) throw new Error('loja respondeu ' + r.status);
+            const fd = new FormData();
+            for (const [k, v] of Object.entries(campos)) fd.append(k, typeof v === 'string' ? v : JSON.stringify(v));
+            fd.append('photo', new Blob([await r.arrayBuffer()]), 'produto.jpg');
+            const j = await (await fetch('https://api.telegram.org/bot' + token + '/sendPhoto', { method: 'POST', body: fd })).json();
+            if (!j.ok) throw new Error(j.description);
+          } catch (e2) {
+            console.log('Arquivo também falhou (' + e2.message + '). Enviando só o texto.');
+            const m = { chat_id: canal, text: campos.caption, parse_mode: 'HTML' };
+            if (campos.reply_markup) m.reply_markup = campos.reply_markup;
+            await tg('sendMessage', m);
+          }
+        }
       }
       estado.agenda.push(a.id); console.log('Publicado o agendado ' + a.id + '.');
     } catch (e) {
