@@ -1,10 +1,10 @@
 {
-  "dia": "2026-11-29",
-  "manha": true,
+  "dia": "2026-11-30",
   "agenda": [
     "dom-10h-soltou",
     "dom-18h30-viu-o-preco",
-    "dom-21h-combo"
+    "dom-21h-combo",
+    "seg-7h30-super-humano"
   ],
-  "tarde": true
+  "manha": true
 }
