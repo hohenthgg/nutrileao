@@ -8,5 +8,6 @@
     "seg-9h30-bom-dia",
     "seg-11h30-kits"
   ],
-  "manha": true
+  "manha": true,
+  "tarde": true
 }
