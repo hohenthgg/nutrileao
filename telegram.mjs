@@ -3,7 +3,7 @@
 // Precisa do segredo TELEGRAM_TOKEN no GitHub e do "telegram" no config.json (ex.: "@nomedocanal").
 // Dois posts por dia (horário de Brasília): de manhã (a partir das 6h) a oferta em destaque + 3 promoções;
 // à tarde (a partir das 13h) outras 4 promoções. Uma rodada manual (Run workflow) publica o turno da hora.
-// Também publica os posts agendados em agenda.json (foto da pasta agenda/ + texto), na hora marcada (Brasília).
+// Também publica os posts agendados em agenda.json (foto da pasta agenda/ ou do produto na loja + texto), na hora marcada (Brasília).
 import { readFileSync, writeFileSync } from 'node:fs';
 
 const ler = (f, padrao) => { try { return JSON.parse(readFileSync(new URL(f, import.meta.url), 'utf8')); } catch { return padrao; } };
@@ -119,7 +119,14 @@ async function agendados() {
     if (atraso > 180) { estado.agenda.push(a.id); console.log('Agendado ' + a.id + ' passou do horário há mais de 3 h. Pulado.'); continue; }
     try {
       const botoes = (a.botoes || []).map(([t, u]) => [{ text: preencher(t, false), url: preencher(u, false) }]);
-      await tgForm('sendPhoto', Object.assign({ chat_id: canal, caption: preencher(a.texto, true), parse_mode: 'HTML' }, botoes.length ? { reply_markup: { inline_keyboard: botoes } } : {}), a.foto);
+      const campos = Object.assign({ chat_id: canal, caption: preencher(a.texto, true), parse_mode: 'HTML' }, botoes.length ? { reply_markup: { inline_keyboard: botoes } } : {});
+      if (a.foto) await tgForm('sendPhoto', campos, a.foto);
+      else {
+        // sem arte própria: usa a foto do produto na loja
+        const p = todos[a.produto];
+        if (!p) throw new Error('produto não encontrado: ' + a.produto);
+        await tg('sendPhoto', Object.assign(campos, { photo: foto(p) }));
+      }
       estado.agenda.push(a.id); console.log('Publicado o agendado ' + a.id + '.');
     } catch (e) {
       console.log('Falha no agendado ' + a.id + ': ' + e.message.replace(token, '***')); process.exitCode = 1;
