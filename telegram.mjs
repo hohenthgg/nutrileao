@@ -48,7 +48,7 @@ const cupomLinha = D.cupom ? 'Use o cupom <code>' + esc(D.cupom) + '</code>' + (
 const semPromo = !promos.length;
 const lista0 = semPromo ? D.produtos.filter((p) => p.h !== of.h) : promos;
 const SITE = 'https://nutrileao.pages.dev/';
-const rodape = '\nTodas as ofertas: nutrileao.pages.dev\n<i>Links de afiliado do Nutri Leão. Suplemento não é remédio.</i>';
+const rodape = '\nTodas as ofertas: nutrileao.pages.dev';
 
 async function tgForm(metodo, campos, arquivo) {
   const fd = new FormData();
