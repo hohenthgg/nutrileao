@@ -1,5 +1,5 @@
 {
-  "dia": "2026-11-30",
+  "dia": "2026-12-01",
   "agenda": [
     "dom-10h-soltou",
     "dom-18h30-viu-o-preco",
@@ -13,6 +13,5 @@
     "seg-21h-cardiovascular",
     "seg-22h30-ultima-chamada"
   ],
-  "manha": true,
-  "tarde": true
+  "achados": []
 }
