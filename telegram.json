@@ -13,5 +13,6 @@
     "seg-21h-cardiovascular",
     "seg-22h30-ultima-chamada"
   ],
-  "achados": []
+  "achados": [],
+  "tarde": true
 }
