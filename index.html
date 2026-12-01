@@ -125,6 +125,22 @@ section.achou h2{margin-bottom:26px}
 .cats button[aria-pressed="true"]{background:var(--tinta);border-color:var(--tinta);color:#fff}
 .vazio{margin:0 0 4px;color:var(--apoio)}
 section.achou{padding-top:28px}
+/* curtir e mandar para um amigo */
+.cel{position:relative;display:flex;flex-direction:column;min-width:0}
+.cel .it{flex:1}
+.cur{position:absolute;top:4px;right:4px;z-index:2;display:flex;align-items:center;justify-content:center;gap:4px;height:40px;min-width:40px;padding:0 10px;background:rgba(251,248,242,.94);border:1.5px solid var(--linha);border-radius:20px;color:var(--apoio);font:inherit;font-weight:700;font-size:13.5px;box-shadow:0 5px 12px -7px rgba(74,48,18,.55);cursor:pointer}
+.cur svg{width:19px;height:19px;flex:none}
+.cur[aria-pressed="true"]{color:#C8362D;border-color:#EDBDB6;background:#FFF3F1}
+.cur[aria-pressed="true"] svg path{fill:currentColor}
+.cur.pulo svg{animation:pulo .38s ease}
+@keyframes pulo{45%{transform:scale(1.4)}}
+.env{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:42px;margin-top:2px;padding:0 6px;color:var(--tinta);font-weight:600;font-size:13.5px;text-decoration:underline;text-underline-offset:3px;text-decoration-color:var(--linha)}
+.env svg{width:17px;height:17px;flex:none;color:#1DA851}
+.hacoes{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:center;margin-top:12px}
+.hacoes .cur{position:static;height:48px;padding:0 16px;font-size:15px;border-radius:24px}
+.hacoes .env{min-height:48px;border:1.5px solid var(--linha);border-radius:24px;text-decoration:none;font-size:15px;background:var(--papel)}
+.nc{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){.cur.pulo svg{animation:none}}
 section.achou .acao{display:inline-flex}
 
 /* rodapé */
@@ -268,6 +284,24 @@ html,body{overflow-x:clip}
 'use strict';
 
 var D, P, TODOS = [], porHandle = {}, n = 2, abertos = {}, destaque = null, cat = '', hojeTxt = '';
+/* ---------- favoritos (no celular da pessoa) e curtidas da semana (de todo mundo) ---------- */
+var FAV = [], CUR = {};
+try { FAV = JSON.parse(localStorage.getItem('nl_fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
+function guardarFav() { try { localStorage.setItem('nl_fav', JSON.stringify(FAV)); } catch (e) { } }
+var CORACAO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.3-4.4-9.3-8.9C1.3 8.3 3.3 4.6 6.9 4.6c2 0 3.5 1.1 4.3 2.5l.8 1.3.8-1.3c.8-1.4 2.3-2.5 4.3-2.5 3.6 0 5.6 3.7 4.2 7C19.3 16.1 12 20.5 12 20.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
+var AVIAO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.7 11.7 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2s.2-1.1.1-1.2l-.4-.3z"/></svg>';
+function botaoCur(p, grande) {
+  var on = FAV.indexOf(p.h) >= 0, c = CUR[p.h] || 0;
+  return '<button type="button" class="cur" data-cur="' + esc(p.h) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Tirar dos favoritos: ' : 'Curtir: ') + esc(p.nome) + '">' + CORACAO +
+    (grande ? '<span class="rot">' + (on ? 'Curtido' : 'Curtir') + '</span>' : '') + '<span class="nc">' + (c || '') + '</span></button>';
+}
+function textoAmigo(p) {
+  return 'Olha o que eu achei na Nação Verde 🦁\n\n*' + p.nome + '*\n' + (p.apartir ? 'a partir de ' : '') + R(p.preco) + (D.pix ? ' no Pix' : '') +
+    (D.cupom ? '\n\nUse o cupom *' + D.cupom + '*' + (D.cupomDesconto ? ' e ganhe ' + D.cupomDesconto + '% de desconto' : '') + '.' : '') + '\n' + link(p);
+}
+function botaoEnv(p, grande) {
+  return '<a class="env" target="_blank" rel="noopener" href="https://wa.me/?text=' + encodeURIComponent(textoAmigo(p)) + '" aria-label="Mandar ' + esc(p.nome) + ' para um amigo no WhatsApp">' + AVIAO + (grande ? 'Mandar para um amigo' : 'Mandar a um amigo') + '</a>';
+}
 var $ = function (id) { return document.getElementById(id); };
 var brl = new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' });
 var R = function (v) { return brl.format(v).replace(/ /g, ' '); };
@@ -304,14 +338,14 @@ document.addEventListener('load', function (e) {
 
 /* ---------- render ---------- */
 function item(p, i, numero) {
-  return '<a class="it" href="' + esc(link(p)) + '" rel="sponsored">' +
+  return '<div class="cel">' + botaoCur(p) + '<a class="it" href="' + esc(link(p)) + '" rel="sponsored">' +
     '<span class="foto"><img data-pe crossorigin="anonymous" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async" width="300" height="300" alt="" src="' + esc(foto(p, 360)) + '"></span>' +
     (numero ? '<span class="num" aria-hidden="true">' + numero + '</span>' : '') +
     '<span class="leg"><span class="nm">' + (numero ? '<span class="so-leitor">' + numero + 'º mais vendido: </span>' : '') + esc(p.nome) + '</span>' +
     (p.qtd ? '<span class="qt">' + esc(p.qtd) + '</span>' : '') +
     (p.de ? '<span class="de">' + R(p.de) + '</span>' : '') +
     '<span class="por">' + (p.apartir ? '<span class="so-leitor">a partir de </span>' : '') + R(p.preco) + (D.pix ? ' <small>no Pix</small>' : '') + '</span>' +
-    (p.off ? '<span class="off">−' + p.off + '%</span>' : '') + '<span class="esp"></span><span class="cta">Comprar</span></span></a>';
+    (p.off ? '<span class="off">−' + p.off + '%</span>' : '') + '<span class="esp"></span><span class="cta">Comprar</span></span></a>' + botaoEnv(p) + '</div>';
 }
 function prateleiras(lista, comNumero) {
   var h = '<div class="prats">';
@@ -320,7 +354,7 @@ function prateleiras(lista, comNumero) {
   }
   return h + '</div>';
 }
-var SUB = { vendidos: 'Os que mais saem na loja hoje.', promos: 'Do maior desconto para o menor.' };
+var SUB = { vendidos: 'Os que mais saem na loja hoje.', promos: 'Do maior desconto para o menor.', favoritos: 'Os que você curtiu. Ficam guardados neste celular.', curtidos: 'O que o pessoal mais curtiu nos últimos 7 dias.' };
 function bloco(id, titulo, lista, visiveis, comNumero, rotulo) {
   if (!lista.length) return '';
   var tudo = abertos[id] || lista.length <= visiveis;
@@ -350,7 +384,7 @@ function render() {
   var faixa = '';
   if (D.cupom) { var t = '<span>Cupom <b>' + esc(D.cupom) + '</b></span><span>' + (D.cupomDesconto ? '+' + D.cupomDesconto + '% ' : '') + (D.selo ? 'em cima da ' + esc(D.selo) : 'de desconto') + '</span>'; for (var i = 0; i < 12; i++) faixa += t; faixa = '<div class="faixa" aria-hidden="true"><div class="rolo">' + faixa + faixa + '</div></div>'; }
   var comCupom = D.cupom && D.cupomDesconto && !destaque ? Math.round((of.cartao || of.preco) * (100 - D.cupomDesconto)) / 100 : 0;
-  var h = faixa + '<section class="heroi">' +
+  var h = faixa + '<section class="heroi" id="heroi">' +
     '<p class="olho' + (bf ? ' bf' : '') + '">' + (destaque ? 'Destaque do Leão' : bf ? esc(D.selo) : of.off ? 'Oferta de hoje' : 'O mais vendido') + '</p>' +
     '<div class="palco prat"><a class="foto" href="' + esc(link(of)) + '" rel="sponsored" aria-label="' + esc(of.nome) + ', comprar na loja">' +
     '<img data-pe crossorigin="anonymous" fetchpriority="high" width="700" height="700" alt="" src="' + esc(foto(of, 720)) + '"></a>' +
@@ -360,10 +394,16 @@ function render() {
     ((of.de || D.pix) ? '<span class="preco-lado">' + (D.pix ? '<span class="nopix">no Pix</span>' : '') + (of.de ? '<span class="preco-de"><span class="so-leitor">antes </span>' + R(of.de) + '</span><span class="eco">Economia de ' + R(of.de - of.preco) + '</span>' : '') + '</span>' : '') + '</div>' +
     (comCupom ? '<div class="cupom"><span>Com o cupom, fica<br><b>' + R(comCupom) + '</b>' + (of.cartao ? ' no cartão' : '') + '</span><button type="button" class="copiar" data-cupom="' + esc(D.cupom) + '">' + esc(D.cupom) + '<small>tocar para copiar</small></button></div>' : '') +
     '<a class="botao" href="' + esc(link(of)) + '" rel="sponsored">Comprar na loja</a>' +
+    '<div class="hacoes">' + botaoCur(of, true) + botaoEnv(of, true) + '</div>' +
     '<p class="nota">' + (of.cartao ? 'No cartão, ' + R(of.cartao) + '. ' : '') + esc(hojeTxt) + '.</p></div></section>';
+  var favs = FAV.map(function (h) { return porHandle[h]; }).filter(Boolean).reverse();
+  h += bloco('favoritos', 'Meus favoritos', favs, n === 2 ? 2 : n, false, 'Ver todos os favoritos');
   var pr = D.principal && porHandle[D.principal];
   if (pr && pr !== of) h += '<section class="bloco forte" id="principal"><h2>O principal do Leão</h2><p class="sub">O produto que é a marca dele.</p><div class="prats"><div class="prat" style="--n:1">' + item(pr, 0, 0) + '</div></div></section>';
   h += bloco('vendidos', 'Mais vendidos', topo, 99, true, '');
+  var curtidos = Object.keys(CUR).filter(function (k) { return porHandle[k] && CUR[k] > 0; })
+    .sort(function (a, b) { return CUR[b] - CUR[a]; }).map(function (k) { return porHandle[k]; });
+  if (curtidos.length >= 3) h += bloco('curtidos', 'Mais curtidos da semana', curtidos.slice(0, 20), n === 2 ? 4 : n, false, 'Ver mais curtidos');
   h += bloco('promos', 'Mais promoções de hoje', promos, n === 2 ? 4 : n * 2, false, 'Ver todas as promoções');
   var lista = cat ? P.filter(function (p) { return p.cat === cat; }) : P;
   var vis = 0; // fechado: só os filtros. Abre ao escolher um tipo ou tocar em "Ver todos".
@@ -543,6 +583,29 @@ carregar().then(function (dados) {
   var redes = { whatsapp: zap('Oi, Leão! Vim pela sua página de suplementos.'), telegram: D.telegram, instagram: D.instagram, tiktok: D.tiktok };
   [].forEach.call(document.querySelectorAll('[data-rede]'), function (a) { var u = redes[a.getAttribute('data-rede')]; if (u) a.href = u; else a.hidden = true; });
   lerEndereco();
+  var pediu = Date.now();
+  fetch('/api/curtidas').then(function (r) { return r.json(); }).then(function (c) {
+    if (!c || !c.ok) return;
+    CUR = c.curtidas || {};
+    var y = window.scrollY, alto = document.body.scrollHeight;
+    render();
+    // se a pessoa já desceu a página, mantém o que ela estava vendo no lugar
+    if (y > 200 || Date.now() - pediu > 1500) window.scrollTo(0, y + document.body.scrollHeight - alto);
+  }).catch(function () { });
+  document.addEventListener('click', function (e) {
+    var b = e.target.closest && e.target.closest('[data-cur]'); if (!b) return;
+    e.preventDefault();
+    var hh = b.getAttribute('data-cur'), on = FAV.indexOf(hh) < 0;
+    if (on) FAV.push(hh); else FAV.splice(FAV.indexOf(hh), 1);
+    guardarFav();
+    CUR[hh] = Math.max(0, (CUR[hh] || 0) + (on ? 1 : -1));
+    try { fetch('/api/curtidas', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ h: hh, v: on ? 1 : -1 }), keepalive: true }).catch(function () { }); } catch (x) { }
+    // redesenha mantendo o botão tocado no mesmo lugar da tela
+    var sec = b.closest('section'), id = sec && sec.id, antes = b.getBoundingClientRect().top;
+    render();
+    var novo = (id && document.querySelector('#' + id + ' [data-cur="' + hh + '"]')) || document.querySelector('[data-cur="' + hh + '"]');
+    if (novo) { window.scrollBy(0, novo.getBoundingClientRect().top - antes); if (on) novo.classList.add('pulo'); }
+  });
   window.addEventListener('hashchange', function () { lerEndereco(); render(); window.scrollTo(0, 0); });
   $('rodape').hidden = false;
   ajustar();
