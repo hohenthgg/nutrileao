@@ -286,6 +286,7 @@ html,body{overflow-x:clip}
 var D, P, TODOS = [], porHandle = {}, n = 2, abertos = {}, destaque = null, cat = '', hojeTxt = '';
 /* ---------- favoritos (no celular da pessoa) e curtidas da semana (de todo mundo) ---------- */
 var FAV = [], CUR = {};
+var MOSTRAR = 500; // o número de curtidas só aparece a partir daqui
 try { FAV = JSON.parse(localStorage.getItem('nl_fav') || '[]'); if (!Array.isArray(FAV)) FAV = []; } catch (e) { FAV = []; }
 function guardarFav() { try { localStorage.setItem('nl_fav', JSON.stringify(FAV)); } catch (e) { } }
 var CORACAO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.3-4.4-9.3-8.9C1.3 8.3 3.3 4.6 6.9 4.6c2 0 3.5 1.1 4.3 2.5l.8 1.3.8-1.3c.8-1.4 2.3-2.5 4.3-2.5 3.6 0 5.6 3.7 4.2 7C19.3 16.1 12 20.5 12 20.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
@@ -293,7 +294,7 @@ var AVIAO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColo
 function botaoCur(p, grande) {
   var on = FAV.indexOf(p.h) >= 0, c = CUR[p.h] || 0;
   return '<button type="button" class="cur" data-cur="' + esc(p.h) + '" aria-pressed="' + on + '" aria-label="' + (on ? 'Tirar dos favoritos: ' : 'Curtir: ') + esc(p.nome) + '">' + CORACAO +
-    (grande ? '<span class="rot">' + (on ? 'Curtido' : 'Curtir') + '</span>' : '') + '<span class="nc">' + (c || '') + '</span></button>';
+    (grande ? '<span class="rot">' + (on ? 'Curtido' : 'Curtir') + '</span>' : '') + '<span class="nc">' + (c >= MOSTRAR ? c : '') + '</span></button>';
 }
 function textoAmigo(p) {
   return 'Olha o que eu achei na Nação Verde 🦁\n\n*' + p.nome + '*\n' + (p.apartir ? 'a partir de ' : '') + R(p.preco) + (D.pix ? ' no Pix' : '') +
@@ -401,7 +402,7 @@ function render() {
   var pr = D.principal && porHandle[D.principal];
   if (pr && pr !== of) h += '<section class="bloco forte" id="principal"><h2>O principal do Leão</h2><p class="sub">O produto que é a marca dele.</p><div class="prats"><div class="prat" style="--n:1">' + item(pr, 0, 0) + '</div></div></section>';
   h += bloco('vendidos', 'Mais vendidos', topo, 99, true, '');
-  var curtidos = Object.keys(CUR).filter(function (k) { return porHandle[k] && CUR[k] > 0; })
+  var curtidos = Object.keys(CUR).filter(function (k) { return porHandle[k] && CUR[k] >= MOSTRAR; })
     .sort(function (a, b) { return CUR[b] - CUR[a]; }).map(function (k) { return porHandle[k]; });
   if (curtidos.length >= 3) h += bloco('curtidos', 'Mais curtidos da semana', curtidos.slice(0, 20), n === 2 ? 4 : n, false, 'Ver mais curtidos');
   h += bloco('promos', 'Mais promoções de hoje', promos, n === 2 ? 4 : n * 2, false, 'Ver todas as promoções');
