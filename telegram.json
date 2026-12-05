@@ -13,7 +13,10 @@
     "seg-21h-cardiovascular",
     "seg-22h30-ultima-chamada"
   ],
-  "achados": [],
+  "achados": [
+    "leite-de-coco-em-po-premium-200g"
+  ],
   "manha": true,
-  "tarde": true
+  "tarde": true,
+  "noite": true
 }
