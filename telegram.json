@@ -14,8 +14,10 @@
     "seg-22h30-ultima-chamada"
   ],
   "achados": [
-    "leite-de-coco-em-po-premium-200g"
+    "leite-de-coco-em-po-premium-200g",
+    "vinagre-de-maca-organico-500ml"
   ],
   "manha": true,
-  "tarde": true
+  "tarde": true,
+  "noite": true
 }
