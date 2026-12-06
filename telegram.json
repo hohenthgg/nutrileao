@@ -1,5 +1,5 @@
 {
-  "dia": "2026-12-05",
+  "dia": "2026-12-06",
   "agenda": [
     "dom-10h-soltou",
     "dom-18h30-viu-o-preco",
@@ -16,8 +16,5 @@
   "achados": [
     "leite-de-coco-em-po-premium-200g",
     "vinagre-de-maca-organico-500ml"
-  ],
-  "manha": true,
-  "tarde": true,
-  "noite": true
+  ]
 }
