@@ -1,5 +1,5 @@
 {
-  "dia": "2026-12-06",
+  "dia": "2026-12-07",
   "agenda": [
     "dom-10h-soltou",
     "dom-18h30-viu-o-preco",
@@ -17,7 +17,5 @@
     "leite-de-coco-em-po-premium-200g",
     "vinagre-de-maca-organico-500ml",
     "tempero-pega-marido-nacao-verde-500g"
-  ],
-  "tarde": true,
-  "noite": true
+  ]
 }
