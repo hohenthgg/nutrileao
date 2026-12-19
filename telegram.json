@@ -1,5 +1,5 @@
 {
-  "dia": "2026-12-18",
+  "dia": "2026-12-19",
   "agenda": [
     "dom-10h-soltou",
     "dom-18h30-viu-o-preco",
@@ -21,8 +21,5 @@
     "camiseta-sou-diferente-camuflada-hoje-melhor-que-ontem-amanha-melhor-que-hoje",
     "pistache-torrado-c-casca-160g",
     "regata-feminina-thermo-air"
-  ],
-  "manha": true,
-  "tarde": true,
-  "noite": true
+  ]
 }
