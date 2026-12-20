@@ -1,5 +1,5 @@
 {
-  "dia": "2026-12-19",
+  "dia": "2026-12-20",
   "agenda": [
     "dom-10h-soltou",
     "dom-18h30-viu-o-preco",
@@ -22,7 +22,5 @@
     "pistache-torrado-c-casca-160g",
     "regata-feminina-thermo-air",
     "castanha-de-caju-sem-sal-w1-inteira-1kg"
-  ],
-  "tarde": true,
-  "noite": true
+  ]
 }
