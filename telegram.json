@@ -1,5 +1,5 @@
 {
-  "dia": "2026-12-20",
+  "dia": "2026-12-21",
   "agenda": [
     "dom-10h-soltou",
     "dom-18h30-viu-o-preco",
@@ -24,7 +24,5 @@
     "castanha-de-caju-sem-sal-w1-inteira-1kg",
     "cafe-orbe-nacao-verde-1kg"
   ],
-  "manha": true,
-  "tarde": true,
-  "noite": true
+  "manha": true
 }
