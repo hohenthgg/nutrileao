@@ -1,5 +1,5 @@
 {
-  "dia": "2026-12-21",
+  "dia": "2026-12-22",
   "agenda": [
     "dom-10h-soltou",
     "dom-18h30-viu-o-preco",
@@ -25,7 +25,5 @@
     "cafe-orbe-nacao-verde-1kg",
     "argila-rosa-110g-vymana"
   ],
-  "manha": true,
-  "tarde": true,
-  "noite": true
+  "manha": true
 }
