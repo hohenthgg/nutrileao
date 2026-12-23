@@ -1,5 +1,5 @@
 {
-  "dia": "2026-12-22",
+  "dia": "2026-12-23",
   "agenda": [
     "dom-10h-soltou",
     "dom-18h30-viu-o-preco",
@@ -26,7 +26,5 @@
     "argila-rosa-110g-vymana",
     "caneca-parodia-nutricionista"
   ],
-  "manha": true,
-  "tarde": true,
-  "noite": true
+  "manha": true
 }
