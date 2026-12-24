@@ -1,15 +1,16 @@
 name: Atualizar vitrine
 
 on:
-  schedule:
-    - cron: '23 * * * *' # de hora em hora; o Telegram posta às 6h e às 13h (Brasília) e os agendados do agenda.json
+  schedule: # o GitHub pula muitas rodadas, por isso são várias tentativas; quem decide se publica no Telegram é o telegram.mjs (um post por dia)
+    - cron: '23 * * * *' # de hora em hora
+    - cron: '53 8-12 * * *' # reforço de manhã, das 5h às 9h de Brasília
   push:
     branches: [main]
     paths: [config.json, atualizar.mjs, agenda.json, telegram.mjs, .github/workflows/atualizar.yml]
   workflow_dispatch:
     inputs:
       forcar:
-        description: 'Repostar o turno da hora (manhã ou tarde) mesmo se já saiu hoje'
+        description: 'Publicar mais um post no Telegram agora, mesmo se o de hoje já saiu'
         type: boolean
         default: false
 
@@ -25,6 +26,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main # sempre a versão mais nova, para nunca publicar duas vezes no mesmo dia
       - uses: actions/setup-node@v4
         with:
           node-version: 20
