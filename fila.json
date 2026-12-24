@@ -1,0 +1,350 @@
+{
+ "_ajuda": "Fila do canal do Telegram: um post por dia, sem repetir produto em 30 dias. O robô segue a ordem das listas e pula o que esgotou. 'semana' sai de segunda a sexta, 'sabado' é o achadinho escolhido à mão e 'domingo' é para quem já usa o produto. O preço vem da loja na hora do post. 'coracao' e 'joinha' são as respostas da pergunta.",
+ "_ajuda_saudacoes": "Primeira linha do post de segunda a sexta. Primeiro procura a data (mês-dia), depois o dia da semana. {ola} vira bom dia, boa tarde ou boa noite.",
+ "saudacoes": {
+  "Mon": "{ola}, leõezinhos! Boa semana pra vocês. 🦁",
+  "Tue": "{ola}, leõezinhos! 🦁",
+  "Wed": "{ola}, leõezinhos! Já é quarta. 🦁",
+  "Thu": "{ola}, leõezinhos! 🦁",
+  "Fri": "Sextou, leõezinhos! 🦁",
+  "12-24": "{ola}, leõezinhos! Boa véspera de Natal. 🎄",
+  "12-25": "Feliz Natal, leõezinhos! 🎄🦁",
+  "12-31": "Último dia do ano, leõezinhos! 🎆",
+  "01-01": "Feliz Ano-Novo, leõezinhos! 🎆"
+ },
+ "_ajuda_blackFriday": "Preço no Pix que cada produto tinha na Black Friday (27 a 30/11/2026). O post só compara quando o preço de hoje está mais baixo, e só até a data de blackFridayAte.",
+ "blackFridayAte": "2027-01-31",
+ "blackFriday": {
+  "whey-protein-pistache-dubai-600g": 142.81,
+  "testomega-suplemento-de-complexo-b-boro-e-biotina-600-mg-60-capsulas": 53.13,
+  "beterraba-em-po-prime-200g-nacao-verde": 34.2,
+  "suplemento-coenzima-q10-capsula-do-tempo-500mg-30-capsulas": 45.53,
+  "propolis-verde-amesse-extrato-concentrado-em-capsulas-60-unidades": 30.33,
+  "colageno-hidrolisado-100g": 16.72,
+  "creatina-amesse-pura-aumente-sua-forca-e-resistencia-embalagem-de-125g": 26.53,
+  "testoprofem-suplemento-natural-para-saude-da-mulher-60-capsulas": 53.13,
+  "feno-grego-em-graos-200g-nacao-verde": 14.37,
+  "suplemento-psyllium-pro-500mg-formula-para-o-bem-estar-digestivo-90-capsulas": 17.41,
+  "whey-protein-chocolate-600g": 134.45,
+  "suplemento-l-glutamina-amesse-200g": 37.24,
+  "maca-real-100-pura-100g": 20.45,
+  "extrato-de-propolis-spray-sabor-menta-malva-roma-e-gengibre-30ml": 13.68,
+  "beta-alanina-125g-amesse": 41.73,
+  "bioveg-chocolate-proteina-vegana-de-amendoim-garrafinha-40g": 12.92,
+  "clorella-em-po-200g-chlorella": 64.53,
+  "feno-grego-em-po-200g-nacao-verde": 14.37,
+  "palatinose-125g-amesse": 26.53,
+  "whey-protein-bounilha-600g": 134.45,
+  "creatina-amesse-pura-sabor-morango-embalagem-de-125g": 28.05,
+  "extrato-de-propolis-verde-11-propoflex-20ml-apisvida": 22.04,
+  "bioveg-proteina-vegana-de-amendoim-nutricao-completa-500g": 138.32,
+  "maca-peruana-negra-200g-nacao-verde-equilibrio-natural-e-energia-para-o-dia-a-dia": 73.72,
+  "beet-power-amesse-30-capsulas-extrato-de-beterraba": 53.13,
+  "curcuma-longa-500g-curcumaster-90-capsulas-suplemento-para-sua-saude-e-bem-estar": 52.37,
+  "umove-pro-suplemento-inteligente-para-articulacoes-colageno-tipo-ii-90-capsulas": 34.89,
+  "bioveg-chocolate-proteina-vegana-de-amendoim-nutricao-completa-500g": 138.32,
+  "nac-n-acetilcisteina-amesse-60-capsulas": 39.92,
+  "omega-3-epa-nacao-verde": 82.08,
+  "maca-peruana-real-gelatinizada-250g": 45.6,
+  "6-magnesios-treonina-amesse-90-capsulas-6m": 55.92,
+  "suplemento-de-magnesio-5m-formula-5m-60-capsulas-350mg-o-primeiro-e-original-5m": 39.92,
+  "vitamina-d3-k2-complexo-osseo-formula-avancada-amesse-20ml": 59.97
+ },
+ "semana": [
+  {
+   "h": "whey-protein-pistache-dubai-600g",
+   "oque": "O pistache que virou moda com o chocolate de Dubai, agora em whey.",
+   "pergunta": "Você provaria?",
+   "coracao": "provaria",
+   "joinha": "prefiro chocolate"
+  },
+  {
+   "h": "testomega-suplemento-de-complexo-b-boro-e-biotina-600-mg-60-capsulas",
+   "oque": "Boro, biotina e vitaminas do complexo B na mesma cápsula.",
+   "pergunta": "Você já usa?",
+   "coracao": "já uso",
+   "joinha": "quero conhecer"
+  },
+  {
+   "h": "beterraba-em-po-prime-200g-nacao-verde",
+   "oque": "Só beterraba, em pó. É misturar e tomar.",
+   "pergunta": "Vai com quê?",
+   "coracao": "suco de laranja",
+   "joinha": "água mesmo"
+  },
+  {
+   "h": "suplemento-coenzima-q10-capsula-do-tempo-500mg-30-capsulas",
+   "oque": "A coenzima Q10 da Nação Verde, em cápsulas.",
+   "pergunta": "Você já conhecia?",
+   "coracao": "já uso",
+   "joinha": "primeira vez que vejo"
+  },
+  {
+   "h": "propolis-verde-amesse-extrato-concentrado-em-capsulas-60-unidades",
+   "oque": "Extrato de própolis verde em cápsulas. São 60.",
+   "pergunta": "Tem própolis na sua casa?",
+   "coracao": "sempre tem",
+   "joinha": "às vezes"
+  },
+  {
+   "h": "colageno-hidrolisado-100g",
+   "oque": "Em pó e sem sabor, para misturar na bebida que você já toma.",
+   "pergunta": "Você coloca em quê?",
+   "coracao": "no café",
+   "joinha": "no suco"
+  },
+  {
+   "h": "creatina-amesse-pura-aumente-sua-forca-e-resistencia-embalagem-de-125g",
+   "oque": "Só creatina, em pó. Nada misturado.",
+   "pergunta": "Você faz exercício? Caminhada conta.",
+   "coracao": "toda semana",
+   "joinha": "esse ano eu volto"
+  },
+  {
+   "h": "testoprofem-suplemento-natural-para-saude-da-mulher-60-capsulas",
+   "oque": "Pensado para as mulheres: feno-grego, arginina, citrulina e resveratrol em cápsulas.",
+   "pergunta": "Você já conhecia?",
+   "coracao": "já uso",
+   "joinha": "primeira vez que vejo"
+  },
+  {
+   "h": "feno-grego-em-graos-200g-nacao-verde",
+   "oque": "A semente inteira, do jeito que vem.",
+   "pergunta": "Você já provou?",
+   "coracao": "já",
+   "joinha": "ainda não"
+  },
+  {
+   "h": "suplemento-psyllium-pro-500mg-formula-para-o-bem-estar-digestivo-90-capsulas",
+   "oque": "A fibra do psyllium em cápsulas, para quem não gosta do pó. É para tomar com bastante água.",
+   "pergunta": "Qual você prefere?",
+   "coracao": "cápsula",
+   "joinha": "pó"
+  },
+  {
+   "h": "whey-protein-chocolate-600g",
+   "oque": "Chocolate, o sabor que não tem erro.",
+   "pergunta": "Com leite ou com água?",
+   "coracao": "leite",
+   "joinha": "água"
+  },
+  {
+   "h": "suplemento-l-glutamina-amesse-200g",
+   "oque": "Só glutamina, em pó. Sem açúcar e sem corante.",
+   "pergunta": "Você já usa?",
+   "coracao": "já uso",
+   "joinha": "quero conhecer"
+  },
+  {
+   "h": "maca-real-100-pura-100g",
+   "oque": "Raiz de maca em pó, no pacote pequeno.",
+   "pergunta": "Qual pacote você leva?",
+   "coracao": "o pequeno, para provar",
+   "joinha": "o grande"
+  },
+  {
+   "h": "extrato-de-propolis-spray-sabor-menta-malva-roma-e-gengibre-30ml",
+   "oque": "Própolis em spray, com menta, malva, romã e gengibre.",
+   "pergunta": "Você já usou em spray?",
+   "coracao": "já",
+   "joinha": "ainda não"
+  },
+  {
+   "h": "beta-alanina-125g-amesse",
+   "oque": "Um aminoácido em pó, conhecido de quem treina.",
+   "pergunta": "Quando você se exercita?",
+   "coracao": "de manhã",
+   "joinha": "mais tarde"
+  },
+  {
+   "h": "bioveg-chocolate-proteina-vegana-de-amendoim-garrafinha-40g",
+   "oque": "Proteína vegetal de amendoim sabor chocolate, na garrafinha individual.",
+   "pergunta": "Boa para levar na bolsa?",
+   "coracao": "sim",
+   "joinha": "prefiro o pote grande"
+  },
+  {
+   "h": "clorella-em-po-200g-chlorella",
+   "oque": "Uma alga verde, em pó.",
+   "pergunta": "Você já provou alga em pó?",
+   "coracao": "já",
+   "joinha": "nunca"
+  },
+  {
+   "h": "feno-grego-em-po-200g-nacao-verde",
+   "oque": "O feno-grego já moído, pronto para usar.",
+   "pergunta": "Como você prefere?",
+   "coracao": "em grão",
+   "joinha": "em pó"
+  },
+  {
+   "h": "palatinose-125g-amesse",
+   "oque": "Um carboidrato em pó, muito usado por quem treina.",
+   "pergunta": "Você já conhecia?",
+   "coracao": "já uso",
+   "joinha": "primeira vez que vejo"
+  },
+  {
+   "h": "whey-protein-bounilha-600g",
+   "oque": "Baunilha vai bem com quase toda fruta.",
+   "pergunta": "Como você toma?",
+   "coracao": "batido com fruta",
+   "joinha": "puro"
+  },
+  {
+   "h": "creatina-amesse-pura-sabor-morango-embalagem-de-125g",
+   "oque": "Para quem não gosta da creatina sem gosto.",
+   "pergunta": "Morango ou sem sabor?",
+   "coracao": "morango",
+   "joinha": "sem sabor"
+  },
+  {
+   "h": "extrato-de-propolis-verde-11-propoflex-20ml-apisvida",
+   "oque": "Extrato líquido de própolis verde, com conta-gotas.",
+   "pergunta": "Como você prefere?",
+   "coracao": "líquido",
+   "joinha": "em cápsula"
+  },
+  {
+   "h": "bioveg-proteina-vegana-de-amendoim-nutricao-completa-500g",
+   "oque": "Proteína vegetal feita de amendoim.",
+   "pergunta": "Qual sabor é o seu?",
+   "coracao": "natural",
+   "joinha": "chocolate"
+  },
+  {
+   "h": "maca-peruana-negra-200g-nacao-verde-equilibrio-natural-e-energia-para-o-dia-a-dia",
+   "oque": "A maca de raiz escura, em pó.",
+   "pergunta": "Você conhecia a maca negra?",
+   "coracao": "já uso",
+   "joinha": "só conhecia a outra"
+  },
+  {
+   "h": "beet-power-amesse-30-capsulas-extrato-de-beterraba",
+   "oque": "Beterraba em cápsula, para quem não gosta do gosto.",
+   "pergunta": "Qual você prefere?",
+   "coracao": "em pó",
+   "joinha": "em cápsula"
+  },
+  {
+   "h": "curcuma-longa-500g-curcumaster-90-capsulas-suplemento-para-sua-saude-e-bem-estar",
+   "oque": "Extrato de cúrcuma, a mesma raiz da cozinha, em cápsulas.",
+   "pergunta": "E a cúrcuma na sua casa?",
+   "coracao": "vai na comida",
+   "joinha": "só em cápsula"
+  },
+  {
+   "h": "umove-pro-suplemento-inteligente-para-articulacoes-colageno-tipo-ii-90-capsulas",
+   "oque": "Colágeno tipo II, magnésio, MSM e ácido hialurônico em cápsulas.",
+   "pergunta": "Você já conhecia?",
+   "coracao": "já uso",
+   "joinha": "primeira vez que vejo"
+  },
+  {
+   "h": "bioveg-chocolate-proteina-vegana-de-amendoim-nutricao-completa-500g",
+   "oque": "Proteína vegetal de amendoim, sabor chocolate.",
+   "pergunta": "Com leite ou com água?",
+   "coracao": "leite",
+   "joinha": "água"
+  }
+ ],
+ "sabado": [
+  {
+   "h": "astro-splash",
+   "oque": "O body splash dos signos: um cheiro para cada um dos 12. Agora é tempo de Capricórnio: vetiver, noz-moscada e musk. E tem o de Leão, claro: framboesa, frésia e musk. 🦁",
+   "pergunta": "Seria para quem?",
+   "coracao": "para mim",
+   "joinha": "de presente"
+  },
+  {
+   "h": "bule-para-cha-vidro-borossilicato-com-tampa-de-bambu-800ml",
+   "oque": "Bule de vidro de 800 ml, com filtro de inox e tampa de bambu.",
+   "pergunta": "Na sua casa, quem manda?",
+   "coracao": "o chá",
+   "joinha": "o café"
+  },
+  {
+   "h": "bandeja-de-mandeira-almazen-40x25",
+   "oque": "Bandeja de 40 por 25 cm, com alça dos dois lados.",
+   "pergunta": "Café da manhã de domingo:",
+   "coracao": "na cama",
+   "joinha": "na mesa"
+  },
+  {
+   "h": "pulseira-de-pedra-vulcanica-natural-12-signos-do-zodiaco-pulseira-azul",
+   "oque": "Pulseira de pedra com o símbolo do seu signo. Tem dos 12, em tamanho único.",
+   "pergunta": "Seria para quem?",
+   "coracao": "para mim",
+   "joinha": "de presente"
+  },
+  {
+   "h": "infusor-de-inox-para-cha",
+   "oque": "Põe a erva dentro, mergulha na xícara e pronto. Não precisa de saquinho.",
+   "pergunta": "Seu chá é de quê?",
+   "coracao": "saquinho",
+   "joinha": "erva solta"
+  }
+ ],
+ "domingo": [
+  {
+   "h": "nac-n-acetilcisteina-amesse-60-capsulas",
+   "embalagem": "pote",
+   "oque": "N-acetilcisteína em cápsulas.",
+   "pergunta": "Você já usa?",
+   "coracao": "já uso",
+   "joinha": "quero conhecer"
+  },
+  {
+   "h": "omega-3-epa-nacao-verde",
+   "embalagem": "pote",
+   "oque": "Ômega 3 com EPA e DHA, em cápsulas.",
+   "pergunta": "Você toma ômega 3?",
+   "coracao": "todo dia",
+   "joinha": "ainda não"
+  },
+  {
+   "h": "maca-peruana-real-gelatinizada-250g",
+   "embalagem": "pacote",
+   "oque": "Maca amarela, vermelha e preta juntas, em pó.",
+   "pergunta": "Como você toma?",
+   "coracao": "na vitamina",
+   "joinha": "no suco"
+  },
+  {
+   "h": "6-magnesios-treonina-amesse-90-capsulas-6m",
+   "embalagem": "pote",
+   "oque": "Seis tipos de magnésio, mais treonina, em cápsulas.",
+   "pergunta": "Você já usa?",
+   "coracao": "já uso",
+   "joinha": "quero conhecer"
+  },
+  {
+   "h": "suplemento-de-magnesio-5m-formula-5m-60-capsulas-350mg-o-primeiro-e-original-5m",
+   "embalagem": "pote",
+   "oque": "Cinco tipos de magnésio em cápsulas.",
+   "pergunta": "Você já usa?",
+   "coracao": "já uso",
+   "joinha": "quero conhecer"
+  },
+  {
+   "h": "vitamina-d3-k2-complexo-osseo-formula-avancada-amesse-20ml",
+   "embalagem": "frasco",
+   "oque": "Vitaminas D3 e K2, em gotas.",
+   "pergunta": "Você já usa?",
+   "coracao": "já uso",
+   "joinha": "quero conhecer"
+  }
+ ],
+ "_ajuda_jaSairam": "Último dia em que cada produto saiu no canal antes da fila existir.",
+ "jaSairam": {
+  "bioveg-proteina-vegana-de-amendoim-nutricao-completa-500g": "2026-12-23",
+  "bioveg-chocolate-proteina-vegana-de-amendoim-nutricao-completa-500g": "2026-12-23",
+  "umove-pro-suplemento-inteligente-para-articulacoes-colageno-tipo-ii-90-capsulas": "2026-12-23",
+  "beet-power-amesse-30-capsulas-extrato-de-beterraba": "2026-12-24",
+  "curcuma-longa-500g-curcumaster-90-capsulas-suplemento-para-sua-saude-e-bem-estar": "2026-12-24",
+  "maca-peruana-negra-200g-nacao-verde-equilibrio-natural-e-energia-para-o-dia-a-dia": "2026-12-23",
+  "vitamina-d3-k2-complexo-osseo-formula-avancada-amesse-20ml": "2026-12-22",
+  "suplemento-de-magnesio-5m-formula-5m-60-capsulas-350mg-o-primeiro-e-original-5m": "2026-12-20",
+  "6-magnesios-treonina-amesse-90-capsulas-6m": "2026-12-24"
+ }
+}
