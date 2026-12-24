@@ -1,5 +1,18 @@
 {
   "dia": "2026-12-24",
+  "post": "formato antigo",
+  "vistos": {
+    "bioveg-proteina-vegana-de-amendoim-nutricao-completa-500g": "2026-12-23",
+    "bioveg-chocolate-proteina-vegana-de-amendoim-nutricao-completa-500g": "2026-12-23",
+    "umove-pro-suplemento-inteligente-para-articulacoes-colageno-tipo-ii-90-capsulas": "2026-12-23",
+    "beet-power-amesse-30-capsulas-extrato-de-beterraba": "2026-12-24",
+    "curcuma-longa-500g-curcumaster-90-capsulas-suplemento-para-sua-saude-e-bem-estar": "2026-12-24",
+    "maca-peruana-negra-200g-nacao-verde-equilibrio-natural-e-energia-para-o-dia-a-dia": "2026-12-23",
+    "vitamina-d3-k2-complexo-osseo-formula-avancada-amesse-20ml": "2026-12-22",
+    "suplemento-de-magnesio-5m-formula-5m-60-capsulas-350mg-o-primeiro-e-original-5m": "2026-12-20",
+    "6-magnesios-treonina-amesse-90-capsulas-6m": "2026-12-24"
+  },
+  "precos": {},
   "agenda": [
     "dom-10h-soltou",
     "dom-18h30-viu-o-preco",
@@ -12,20 +25,5 @@
     "seg-19h-magnesio-bioveg",
     "seg-21h-cardiovascular",
     "seg-22h30-ultima-chamada"
-  ],
-  "achados": [
-    "leite-de-coco-em-po-premium-200g",
-    "vinagre-de-maca-organico-500ml",
-    "tempero-pega-marido-nacao-verde-500g",
-    "zeoderm-125g-nacao-verde",
-    "camiseta-sou-diferente-camuflada-hoje-melhor-que-ontem-amanha-melhor-que-hoje",
-    "pistache-torrado-c-casca-160g",
-    "regata-feminina-thermo-air",
-    "castanha-de-caju-sem-sal-w1-inteira-1kg",
-    "cafe-orbe-nacao-verde-1kg",
-    "argila-rosa-110g-vymana",
-    "caneca-parodia-nutricionista",
-    "regata-masculina-thermo-air"
-  ],
-  "manha": true
+  ]
 }
